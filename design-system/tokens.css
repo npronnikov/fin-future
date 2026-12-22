@@ -1,0 +1,267 @@
+/* =====================================================================
+   DevPlane Design System — семантические токены (light)
+   Версия 1.0.0 · восстановлено из кода fin-future
+   Источник истины: src/reference-theme.css («Autonomous Studio»),
+   поверх базового слоя src/styles.css (Tailwind 4 + shadcn-совместимые
+   имена переменных). Значения — фактические значения эффективной темы.
+   ===================================================================== */
+
+:root {
+  /* --- Поверхности и текст (страница) --- */
+  --background: #f8faf7;            /* фон страницы, зелёная «бумага» */
+  --foreground: #26332b;            /* основной текст */
+  --card: #ffffff;                  /* фон карточек и панелей */
+  --card-foreground: #26332b;
+  --popover: #ffffff;               /* всплывающие панели (меню, селекты) */
+  --popover-foreground: #26332b;
+
+  /* --- Бренд и действия --- */
+  --primary: #3d6947;               /* основные действия, ссылки бренда */
+  --primary-hover: #2f5639;         /* hover основной кнопки */
+  --primary-foreground: #ffffff;
+  --secondary: #edf4e9;             /* мягкие вторичные поверхности (значение переменной из :root) */
+  --secondary-foreground: #47634b;
+  --muted: #f0f3eb;                 /* приглушённые заливки, скелетоны-фон */
+  --muted-foreground: #63755f;      /* вторичный текст (AA на --background) */
+  --accent: #edf4e7;                /* акцентные подложки (hover-меню, выделение) */
+  --accent-foreground: #3a623f;
+  --destructive: #a75343;           /* ошибки и деструктивные действия */
+
+  /* --- Границы, поля, фокус --- */
+  --border: #e3e9e0;                /* основные границы и разделители */
+  --input: #dfe5d8;                 /* границы полей ввода */
+  --ring: #5c8f65;                  /* цвет фокуса */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+  --input-border-hover: #bcccb3;    /* hover полей ввода */
+  --input-border-invalid: #bd7b6d;  /* aria-invalid полей ввода */
+
+  /* --- Скругления --- */
+  --radius: 0.8125rem;              /* базовый радиус (13px), карточки */
+  --radius-xs: 5px;                 /* пилюли, табы */
+  --radius-sm: 7px;                 /* кнопки, пункты сайдбара */
+  --radius-md: 9px;                 /* меню селекта, задачи канбана */
+  --radius-lg: 13px;                /* карточки, статы */
+  --radius-xl: 15px;                /* диалоги */
+
+  /* --- Тени (система почти без теней) --- */
+  --shadow-button: 0 2px 2px rgba(33, 78, 53, .06);
+  --shadow-node: 0 3px 8px rgba(52, 74, 43, .02);
+  --shadow-task: 0 2px 4px rgba(48, 69, 37, .02);
+  --shadow-task-hover: 0 3px 9px rgba(66, 93, 59, .04);
+  --shadow-pop: 0 8px 26px rgba(37, 69, 46, .1);
+  --shadow-dialog: 0 24px 80px rgba(32, 51, 28, .15);
+  --shadow-sheet: -12px 0 45px rgba(28, 62, 41, .1);
+  --shadow-toast: 0 9px 38px rgba(32, 51, 28, .15);
+
+  /* --- Сайдбар «process atlas» (тёмный, единственный вид навигации) --- */
+  --sidebar: #142d34;
+  --sidebar-foreground: #bcd0d5;
+  --sidebar-primary: #3d6947;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #29484f;        /* активный пункт и подложки */
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #32464c;
+  --sidebar-ring: #ddef90;          /* лаймовый акцент бренда */
+  --sidebar-lime: #ddef90;
+  --sidebar-icon: #8ba5ac;          /* иконки неактивных пунктов */
+  --sidebar-hover: #203d45;         /* hover пунктов и команд-свитчера */
+  --sidebar-count-hot-bg: #765d36;  /* счётчик «требует внимания» */
+  --sidebar-count-hot-text: #fff1d6;
+
+  /* --- Статусные пилюли (текст / фон / граница) --- */
+  --status-neutral-text: #63755f;
+  --status-neutral-bg: #f5f7f1;
+  --status-neutral-border: #e0e6da;
+  --status-green-text: #64854c;
+  --status-green-bg: #edf4e7;
+  --status-green-border: #e0ead7;
+  --status-blue-text: #5f7c93;
+  --status-blue-bg: #eef3f7;
+  --status-blue-border: #e0e8f0;
+  --status-amber-text: #9c8048;
+  --status-amber-bg: #fcf6e9;
+  --status-amber-border: #eee5cc;
+  --status-red-text: #a15a4d;
+  --status-red-bg: #fbefea;
+  --status-red-border: #edddd6;
+  --status-purple-text: #846c95;
+  --status-purple-bg: #f4f1f7;
+  --status-purple-border: #e6def0;
+
+  /* --- Уведомления-баннеры (notice) --- */
+  --notice-warning-text: #927239;
+  --notice-warning-bg: #faf4e6;
+  --notice-warning-border: #e9ddbb;
+  --notice-info-text: #63755f;
+  --notice-info-bg: #f4f7ee;
+  --notice-info-border: #e0e7d8;
+  --notice-success-text: #537245;
+  --notice-success-bg: #edf4e7;
+  --notice-success-border: #dbe7cf;
+  --notice-danger-text: #9e5846;
+  --notice-danger-bg: #fff4ef;
+  --notice-danger-border: #ebd3ca;
+  --form-error-text: #9e5846;       /* строка ошибки формы */
+
+  /* --- Типографика --- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --text-h1: 29px;    --leading-h1: 1.25;  --tracking-h1: -0.9px;  --weight-h1: 620;
+  --text-h2: 20px;    --leading-h2: 1.3;   --tracking-h2: -0.3px;  --weight-h2: 620;
+  --text-h3: 15px;    --leading-h3: 1.45;  --weight-h3: 620;
+  --text-body: 14px;  --leading-body: 1.55;
+  --text-small: 13px; --leading-small: 1.6;
+  --text-caption: 12px; --leading-caption: 1.5;
+  --text-micro: 10px; --text-eyebrow: 11px; --tracking-eyebrow: 1.7px; --weight-eyebrow: 650;
+  --text-stat-num: 35px; --tracking-stat: -1px; --weight-stat: 510;
+  --text-code: 12px;  --leading-code: 1.8;
+
+  /* --- Отступы и сетка --- */
+  --page-max-width: 1700px;
+  --page-padding-x: 32px;           /* ≥1500px: 40px · ≤1250px: 27px · ≤767px: 18px · ≤480px: 16px */
+  --page-padding-top: 30px;
+  --page-padding-bottom: 44px;
+  --topbar-height: 65px;
+  --sidebar-width: 232px;
+  --sidebar-width-icon: 64px;
+  --space-card: 23px;               /* тело и шапка карточки */
+  --space-gap: 18px;                /* базовый жёлоб сеток */
+  --space-gap-lg: 22px;             /* жёлоб main-grid / grid-2 */
+  --control-height: 38px;           /* базовая кнопка */
+  --control-height-sm: 36px;
+  --control-height-lg: 42px;
+  --control-height-xs: 29px;
+  --field-height: 40px;             /* поля ввода и селекты */
+
+  /* --- Движение --- */
+  --motion-fast: 120ms;             /* hover-отклик контролов */
+  --motion-base: 160ms;             /* навигация и карточки */
+  --motion-appear: 200ms;           /* появление страницы */
+  --ease-soft: ease;
+
+  /* --- Поверхности контролов (кнопки, поля, таблицы) --- */
+  --input-text: #506b40;            /* текст внутри полей ввода */
+  --placeholder: #939f8e;
+  --control-border: #d8e1d2;        /* outline-кнопки */
+  --control-border-hover: #c5d2b9;
+  --control-bg-hover: #f2f6ee;      /* hover-заливка outline-кнопки */
+  --button-secondary-bg: #edf4e7;   /* фон secondary-кнопки (компонентный) */
+  --button-secondary-border: #dfe7d6;
+  --button-secondary-border-hover: #d4e1c7;
+  --button-secondary-text: #567449;
+  --button-secondary-bg-hover: #e3ecd8;
+  --button-ghost-text: #4f7542;
+  --button-ghost-bg-hover: #edf3e5;
+  --button-ghost-text-hover: #496d40;
+  --button-danger-bg: #fff5f2;
+  --button-danger-border: #ecd3cd;
+  --button-danger-bg-hover: #f9e7e1;
+  --button-danger-border-hover: #dcbbb2;
+  --select-item-active-bg: #edf3e5;
+  --select-item-check: #66854b;
+  --checkbox-border: #b9c9af;
+  --checkbox-checked-bg: #2d6845;
+  --progress-track: #edf2e6;
+  --progress-fill: #8aaa6b;
+  --skeleton: #e7edde;
+  --form-label-text: #60724f;       /* подписи полей */
+  --hint-text: #6f7f67;             /* подсказки и пустые состояния */
+  --eyebrow-text: #879276;          /* надзаголовки, слабые крошки */
+  --meta-text: #7c8975;             /* метаданные: шапки таблиц, время, подписи */
+  --crumb-strong: #4c594d;          /* активная хлебная крошка */
+  --iconbtn-text: #7e8c7a;          /* иконочные кнопки */
+  --iconbtn-hover-bg: #eaf0e5;
+  --iconbtn-hover-text: #355440;
+
+  /* --- Табы (pill-стиль «студии») --- */
+  --tab-text-hover: #567449;
+  --tab-bg-hover: #f1f5ec;
+  --tab-text-active: #567449;
+  --tab-border-active: #e1e9d7;
+  --tab-bg-active: #edf3e6;
+
+  /* --- Иконки-тайлы и аватар --- */
+  --tile-bg: #f0f3eb;
+  --tile-text: #8da06e;
+  --tile-border: #e6ecd6;
+  --tile-green-bg: #edf4e3;
+  --tile-green-text: #7f985d;
+  --tile-green-border: #e0e9d1;
+  --tile-purple-bg: #eeebf6;
+  --tile-purple-text: #9385b7;
+  --tile-purple-border: #e7e1f0;
+  --avatar-bg: #e5ecd9;
+  --avatar-text: #6b7a54;
+  --avatar-border: #dae3cb;
+
+  /* --- Прикладные поверхности (таблицы, таймлайн, флоу, канбан) --- */
+  --table-head-bg: #f6f8f0;
+  --table-head-border: #e3e9d7;
+  --table-row-border: #edf0e7;
+  --table-row-hover: #fafcf6;
+  --table-row-selected: #f0f5e7;
+  --card-head-border: #e8ede1;
+  --card-foot-bg: #fbfcf8;
+  --stat-icon-bg: #f0f3eb;
+  --stat-icon-text: #819271;
+  --stat-num-text: #426333;
+  --timeline-line: #dce6d1;
+  --timeline-dot: #8aaa6b;
+  --timeline-dot-ring: #edf3e5;
+  --timeline-dot-green: #78975b;
+  --timeline-dot-green-ring: #eaf2de;
+  --timeline-dot-amber: #b49b61;
+  --timeline-dot-amber-ring: #f8f1df;
+  --flow-bg: #fafcf6;
+  --flow-dot-grid: #d4e0c5;
+  --flow-node-border: #d6e2c7;
+  --flow-node-text: #678250;
+  --flow-gate-border: #d9c58e;
+  --flow-gate-bg: #fffdf7;
+  --flow-gate-text: #9b814a;
+  --flow-active-border: #8fb267;
+  --flow-active-text: #5f7d47;
+  --flow-active-ring: #e9f0df;
+  --flow-line: #b3c2ab;
+  --kanban-column-bg: #eff3eb;
+  --kanban-task-border: #dfe7d6;
+  --kanban-task-border-hover: #b7cba1;
+  --kanban-task-title: #355a40;
+  --kanban-head-text: #4c6144;
+  --kanban-count-bg: #e4ecd9;       /* счётчик в шапке колонки */
+  --kanban-count-text: #6b805b;
+  --kanban-count-border: #dbe5d0;
+  --overlay: rgba(38, 56, 42, .29);
+  --dialog-border: #d9e2ca;
+  --dialog-header-border: #e9eede;
+  --dialog-footer-border: #e6ecda;
+  --sheet-border: #dce5d0;
+  --empty-border: #dce5d4;
+  --empty-icon-bg: #f0f4e9;
+  --empty-icon-text: #9aaa80;
+  --empty-title-text: #4d6643;
+  --code-bg: #f7f9f2;
+  --code-text: #526c44;
+  --code-border: #e3e9d7;
+  --toast-text: #586d4e;
+  --toast-border: #d2dfc6;
+
+  /* --- Расширенные поверхности сайдбара --- */
+  --sidebar-active-border: #426369;
+  --sidebar-text-strong: #e0ebed;
+  --sidebar-footer-text: #93b0b7;
+
+  /* --- Легаси-алиасы reference-темы (используются прикладными экранами) --- */
+  --ink: #26332b;
+  --paper: #ffffff;
+  --line: #e3e9e0;
+  --light: #edf4e9;
+  --green: #2d6845;
+  --green-dark: #244e35;
+  --green-light: #edf4e9;
+  --lime: #e1edcb;
+  --purple: #907da0;
+  --danger: #a75343;
+  --amber: #a57738;
+}

@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "id": "devplane-design-system",
+  "name": "DevPlane Autonomous Studio",
+  "version": "1.0.0",
+  "source": {
+    "kind": "repository",
+    "repository_alias": "fin-future",
+    "base_revision": "dbd577d7c0afde69c2e99884ac7ca84ffdd08959",
+    "paths": [
+      "src/main.tsx",
+      "src/styles.css",
+      "src/reference-theme.css",
+      "components/ui/button.tsx",
+      "components/ui/input.tsx",
+      "components/ui/select.tsx",
+      "components/ui/tabs.tsx",
+      "components/ui/empty.tsx",
+      "components/kontur/ui.tsx",
+      "components/kontur/app.tsx"
+    ]
+  },
+  "files": {
+    "design": "DESIGN.md",
+    "tokens": "tokens.css",
+    "components": "components.html",
+    "quality_report": "quality-report.md",
+    "assets": [
+      "assets/brand-mark.svg"
+    ]
+  },
+  "style_tokens": {
+    "color": [
+      "--foreground",
+      "--primary",
+      "--primary-foreground",
+      "--secondary-foreground",
+      "--muted-foreground",
+      "--accent-foreground",
+      "--destructive",
+      "--input-text",
+      "--placeholder",
+      "--button-secondary-text",
+      "--button-ghost-text",
+      "--status-neutral-text",
+      "--status-green-text",
+      "--status-blue-text",
+      "--status-amber-text",
+      "--status-red-text",
+      "--status-purple-text",
+      "--notice-warning-text",
+      "--notice-info-text",
+      "--notice-success-text",
+      "--notice-danger-text",
+      "--form-error-text",
+      "--meta-text",
+      "--eyebrow-text",
+      "--stat-num-text",
+      "--kanban-task-title",
+      "--toast-text",
+      "--code-text",
+      "--sidebar-foreground"
+    ],
+    "background-color": [
+      "--background",
+      "--card",
+      "--popover",
+      "--secondary",
+      "--muted",
+      "--accent",
+      "--primary-hover",
+      "--button-danger-bg",
+      "--control-bg-hover",
+      "--select-item-active-bg",
+      "--checkbox-checked-bg",
+      "--status-green-bg",
+      "--status-blue-bg",
+      "--status-amber-bg",
+      "--status-red-bg",
+      "--status-purple-bg",
+      "--notice-danger-bg",
+      "--table-head-bg",
+      "--table-row-selected",
+      "--card-foot-bg",
+      "--stat-icon-bg",
+      "--avatar-bg",
+      "--tile-bg",
+      "--iconbtn-hover-bg",
+      "--sidebar",
+      "--sidebar-accent",
+      "--kanban-column-bg",
+      "--flow-bg",
+      "--code-bg",
+      "--tab-bg-active"
+    ],
+    "border-color": [
+      "--border",
+      "--input",
+      "--input-border-hover",
+      "--input-border-invalid",
+      "--control-border",
+      "--button-secondary-border",
+      "--button-danger-border",
+      "--checkbox-border",
+      "--status-neutral-border",
+      "--status-green-border",
+      "--status-blue-border",
+      "--status-amber-border",
+      "--status-red-border",
+      "--status-purple-border",
+      "--notice-danger-border",
+      "--table-head-border",
+      "--table-row-border",
+      "--card-head-border",
+      "--sidebar-border",
+      "--sidebar-active-border",
+      "--kanban-task-border",
+      "--dialog-border",
+      "--sheet-border",
+      "--empty-border",
+      "--code-border",
+      "--toast-border",
+      "--tab-border-active",
+      "--avatar-border"
+    ],
+    "font-size": [
+      "--text-h1",
+      "--text-h2",
+      "--text-h3",
+      "--text-body",
+      "--text-small",
+      "--text-caption",
+      "--text-micro",
+      "--text-stat-num",
+      "--text-code"
+    ],
+    "font-family": [
+      "--font-sans",
+      "--font-mono"
+    ],
+    "padding": [
+      "--space-card",
+      "--space-gap",
+      "--space-gap-lg"
+    ],
+    "border-radius": [
+      "--radius",
+      "--radius-xs",
+      "--radius-sm",
+      "--radius-md",
+      "--radius-lg",
+      "--radius-xl"
+    ],
+    "box-shadow": [
+      "--shadow-button",
+      "--shadow-task",
+      "--shadow-pop",
+      "--shadow-dialog",
+      "--shadow-toast"
+    ],
+    "outline-color": [
+      "--ring"
+    ],
+    "outline-width": [
+      "--focus-ring-width"
+    ],
+    "transition-duration": [
+      "--motion-fast"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" width="29" height="29" role="img" aria-label="DevPlane brand mark">
+  <title>DevPlane</title>
+  <g transform="rotate(-8 14.5 14.5)">
+    <rect x="0" y="0" width="13" height="13" rx="3" fill="#44664b"/>
+    <rect x="16" y="0" width="13" height="13" rx="3" fill="#93ad76"/>
+    <rect x="0" y="16" width="13" height="13" rx="3" fill="#c6d7ac"/>
+    <rect x="16" y="16" width="13" height="13" rx="3" fill="#44664b"/>
+  </g>
+</svg>

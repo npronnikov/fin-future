@@ -1,0 +1,714 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevPlane Design System — витрина компонентов</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+/* База витрины: только токены системы, без внешних ресурсов и скриптов. */
+*{box-sizing:border-box}
+body{margin:0;background:var(--background);color:var(--foreground);font:400 var(--text-body)/var(--leading-body) var(--font-sans);-webkit-font-smoothing:antialiased}
+.ds-wrap{max-width:1240px;margin:0 auto;padding:30px 24px 64px}
+.ds-masthead h1{font-size:var(--text-h1);font-weight:var(--weight-h1);letter-spacing:var(--tracking-h1);line-height:var(--leading-h1);margin:0}
+.ds-masthead p{color:var(--muted-foreground);margin:9px 0 0;max-width:760px;line-height:1.7}
+.ds-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ds-chip{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--control-border);border-radius:var(--radius-xs);padding:3px 9px;font-size:var(--text-caption);color:var(--muted-foreground)}
+.ds-sec{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);margin-top:var(--space-gap)}
+.ds-sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:21px 23px 19px;border-bottom:1px solid var(--card-head-border)}
+.ds-sec-head h2{font-size:15px;font-weight:600;letter-spacing:-.15px;margin:0}
+.ds-sec-head p{margin:2px 0 0;font-size:var(--text-caption);color:var(--muted-foreground)}
+.ds-sec-body{padding:var(--space-card)}
+.ds-block{margin-top:18px}
+.ds-block:first-child{margin-top:0}
+.ds-block-title{font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--eyebrow-text);margin-bottom:10px}
+.ds-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.ds-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.ds-note{font-size:var(--text-caption);color:var(--muted-foreground);line-height:1.6;margin-top:10px}
+.ds-ic{width:16px;height:16px;flex:none}
+.ds-ic-14{width:14px;height:14px}
+.ds-ic-17{width:17px;height:17px}
+.ds-ic-19{width:19px;height:19px}
+
+/* Типографика */
+.ds-typo-h1{font-size:var(--text-h1);font-weight:var(--weight-h1);letter-spacing:var(--tracking-h1);line-height:var(--leading-h1);margin:0}
+.ds-typo-h2{font-size:var(--text-h2);font-weight:var(--weight-h2);letter-spacing:var(--tracking-h2);line-height:var(--leading-h2);margin:0}
+.ds-typo-h3{font-size:var(--text-h3);font-weight:var(--weight-h3);line-height:var(--leading-h3);margin:0}
+.ds-typo-body{margin:0}
+.ds-typo-small{font-size:var(--text-small);line-height:var(--leading-small);color:var(--muted-foreground);margin:0}
+.ds-typo-eyebrow{font-size:var(--text-eyebrow);font-weight:var(--weight-eyebrow);letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--eyebrow-text);margin:0}
+.ds-typo-mono{font-family:var(--font-mono);font-size:var(--text-code);color:var(--code-text);margin:0}
+.ds-typo-stat{font-size:var(--text-stat-num);font-weight:var(--weight-stat);letter-spacing:var(--tracking-stat);line-height:1.1;color:var(--stat-num-text);margin:0}
+
+/* Палитра */
+.ds-swatch-row{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px}
+.ds-swatch{min-width:0}
+.ds-swatch i{display:block;height:52px;border-radius:8px;border:1px solid var(--border)}
+.ds-swatch b{display:block;font-size:var(--text-caption);font-weight:600;margin-top:7px}
+.ds-swatch span{display:block;font-size:11px;color:var(--muted-foreground);font-family:var(--font-mono)}
+
+/* Кнопки */
+.ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:var(--control-height);padding:9px 15px;border-radius:var(--radius-sm);border:1px solid transparent;background:transparent;font:550 var(--text-body)/1.4 var(--font-sans);white-space:normal;text-align:center;cursor:pointer;transition:background var(--motion-fast) var(--ease-soft),border-color var(--motion-fast) var(--ease-soft),color var(--motion-fast) var(--ease-soft)}
+.ds-btn:focus-visible,.ds-btn.is-focus{outline:var(--focus-ring-width) solid var(--ring);outline-offset:var(--focus-ring-offset)}
+.ds-btn[data-variant=default]{background:var(--primary);border-color:var(--primary);color:var(--primary-foreground);box-shadow:var(--shadow-button)}
+.ds-btn[data-variant=default]:hover:not(:disabled),.ds-btn[data-variant=default].is-hover{background:var(--primary-hover);border-color:var(--primary-hover)}
+.ds-btn[data-variant=outline]{background:var(--card);border-color:var(--control-border);color:var(--secondary-foreground)}
+.ds-btn[data-variant=outline]:hover:not(:disabled),.ds-btn[data-variant=outline].is-hover{background:var(--control-bg-hover);border-color:var(--control-border-hover)}
+.ds-btn[data-variant=secondary]{background:var(--button-secondary-bg);border-color:var(--button-secondary-border);color:var(--button-secondary-text)}
+.ds-btn[data-variant=secondary]:hover:not(:disabled),.ds-btn[data-variant=secondary].is-hover{background:var(--button-secondary-bg-hover);border-color:var(--button-secondary-border-hover)}
+.ds-btn[data-variant=ghost]{color:var(--button-ghost-text)}
+.ds-btn[data-variant=ghost]:hover:not(:disabled),.ds-btn[data-variant=ghost].is-hover{background:var(--button-ghost-bg-hover);color:var(--button-ghost-text-hover)}
+.ds-btn[data-variant=link]{color:var(--button-ghost-text);padding-left:0;padding-right:0}
+.ds-btn[data-variant=link]:hover:not(:disabled){text-decoration:underline;text-underline-offset:4px}
+.ds-btn[data-variant=destructive]{background:var(--button-danger-bg);border-color:var(--button-danger-border);color:var(--status-red-text)}
+.ds-btn[data-variant=destructive]:hover:not(:disabled),.ds-btn[data-variant=destructive].is-hover{background:var(--button-danger-bg-hover);border-color:var(--button-danger-border-hover)}
+.ds-btn[data-size=sm]{min-height:var(--control-height-sm);padding:7px 10px}
+.ds-btn[data-size=xs]{min-height:var(--control-height-xs);padding:5px 8px;font-size:var(--text-caption);gap:5px}
+.ds-btn[data-size=lg]{min-height:var(--control-height-lg);padding:10px 18px}
+.ds-btn[data-size=icon]{width:38px;height:38px;min-height:38px;padding:0;display:grid;place-items:center}
+.ds-btn[data-size=icon-sm]{width:32px;height:32px;min-height:32px;padding:0;display:grid;place-items:center}
+.ds-btn[data-size=icon-xs]{width:27px;height:27px;min-height:27px;padding:0;display:grid;place-items:center}
+.ds-btn[data-size=icon-lg]{width:42px;height:42px;min-height:42px;padding:0;display:grid;place-items:center}
+.ds-btn:disabled{opacity:.44;cursor:not-allowed;pointer-events:none}
+.ds-spin{animation:ds-spin 1s linear infinite}
+@keyframes ds-spin{to{transform:rotate(360deg)}}
+
+/* Поля ввода */
+.ds-input{width:100%;min-width:0;min-height:var(--field-height);border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--input-text);font:400 var(--text-body)/1.55 var(--font-sans);padding:9px 12px;transition:border-color var(--motion-fast) var(--ease-soft)}
+.ds-input:hover:not(:disabled){border-color:var(--input-border-hover)}
+.ds-input:focus-visible,.ds-input.is-focus{outline:var(--focus-ring-width) solid var(--ring);outline-offset:var(--focus-ring-offset)}
+.ds-input::placeholder{color:var(--placeholder)}
+.ds-input[aria-invalid=true]{border-color:var(--input-border-invalid)}
+.ds-input:disabled{opacity:.44;cursor:not-allowed}
+textarea.ds-input{min-height:88px;resize:vertical}
+.ds-field{display:flex;flex-direction:column;gap:7px;font-size:var(--text-body);min-width:0}
+.ds-field>span{font-weight:550;color:var(--form-label-text)}
+.ds-hint{font-size:var(--text-caption);color:var(--hint-text)}
+.ds-form-error{font-size:var(--text-small);color:var(--form-error-text);background:var(--notice-danger-bg);border:1px solid var(--notice-danger-border);border-radius:var(--radius-md);padding:12px 15px}
+.ds-select{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:var(--field-height);border:1px solid var(--input);border-radius:8px;background:var(--card);color:var(--input-text);font:400 var(--text-body)/1.55 var(--font-sans);padding:9px 12px}
+.ds-select .ds-ic{color:var(--muted-foreground)}
+.ds-select.is-focus{outline:var(--focus-ring-width) solid var(--ring);outline-offset:var(--focus-ring-offset)}
+.ds-select[data-placeholder=true]{color:var(--meta-text)}
+.ds-menu{background:var(--popover);border:1px solid var(--border);border-radius:9px;box-shadow:var(--shadow-pop);padding:4px;color:var(--input-text)}
+.ds-menu-label{padding:6px 10px 4px;font-size:var(--text-caption);color:var(--muted-foreground)}
+.ds-menu-item{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:36px;padding:8px 30px 8px 10px;border-radius:6px;font-size:var(--text-body)}
+.ds-menu-item.is-active{background:var(--select-item-active-bg);color:var(--accent-foreground)}
+.ds-menu-item.is-checked{color:var(--accent-foreground);font-weight:550}
+.ds-menu-item .ds-check{color:var(--select-item-check)}
+.ds-cbx{display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid var(--checkbox-border);border-radius:3px;background:var(--card)}
+.ds-cbx[data-state=checked]{background:var(--checkbox-checked-bg);border-color:var(--checkbox-checked-bg);color:#fff}
+.ds-cbx.is-disabled{opacity:.44}
+.ds-radio{display:inline-grid;place-items:center;width:16px;height:16px;border:1px solid var(--checkbox-border);border-radius:50%;background:var(--card);color:var(--checkbox-checked-bg)}
+.ds-radio[data-state=checked]{border-color:var(--checkbox-checked-bg)}
+.ds-radio i{width:8px;height:8px;border-radius:50%;background:var(--checkbox-checked-bg)}
+.ds-cbx-row{display:flex;align-items:center;gap:10px;font-size:var(--text-body);color:#5c7350}
+.ds-cbx-row.is-disabled{opacity:.44}
+
+/* Статусные пилюли */
+.ds-pill{display:inline-flex;align-items:center;gap:5px;border-radius:var(--radius-xs);padding:3px 7px;font-size:var(--text-caption);font-weight:550;line-height:1.5;white-space:nowrap;border:1px solid transparent}
+.ds-pill[data-tone]{background:var(--status-neutral-bg);color:var(--status-neutral-text);border-color:var(--status-neutral-border)}
+.ds-pill[data-tone=green]{background:var(--status-green-bg);color:var(--status-green-text);border-color:var(--status-green-border)}
+.ds-pill[data-tone=blue]{background:var(--status-blue-bg);color:var(--status-blue-text);border-color:var(--status-blue-border)}
+.ds-pill[data-tone=amber]{background:var(--status-amber-bg);color:var(--status-amber-text);border-color:var(--status-amber-border)}
+.ds-pill[data-tone=red]{background:var(--status-red-bg);color:var(--status-red-text);border-color:var(--status-red-border)}
+.ds-pill[data-tone=purple]{background:var(--status-purple-bg);color:var(--status-purple-text);border-color:var(--status-purple-border)}
+.ds-count{margin-left:auto;min-width:19px;padding:1px 5px;font-size:11px;border-radius:4px;text-align:center;background:var(--sidebar-hover);color:var(--sidebar-foreground)}
+.ds-count.hot{background:var(--sidebar-count-hot-bg);color:var(--sidebar-count-hot-text)}
+
+/* Уведомления */
+.ds-notice{display:flex;align-items:flex-start;gap:12px;padding:15px 17px;border:1px solid var(--notice-warning-border);border-radius:8px;background:var(--notice-warning-bg);color:var(--notice-warning-text);font-size:var(--text-body);line-height:1.7}
+.ds-notice strong{font-weight:500}
+.ds-notice p{margin:4px 0 0;font-size:var(--text-small);opacity:.9}
+.ds-notice>svg{flex:none;margin-top:3px}
+.ds-notice[data-tone=info]{background:var(--notice-info-bg);border-color:var(--notice-info-border);color:var(--notice-info-text)}
+.ds-notice[data-tone=success]{background:var(--notice-success-bg);border-color:var(--notice-success-border);color:var(--notice-success-text)}
+.ds-notice[data-tone=danger]{background:var(--notice-danger-bg);border-color:var(--notice-danger-border);color:var(--notice-danger-text)}
+
+/* Карточки и статы */
+.ds-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);min-width:0}
+.ds-card-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:21px 23px 19px;border-bottom:1px solid var(--card-head-border)}
+.ds-card-head h3{font-size:15px;font-weight:600;letter-spacing:-.15px;margin:0}
+.ds-card-body{padding:var(--space-card)}
+.ds-card-foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:15px 23px;border-top:1px solid var(--card-head-border);background:var(--card-foot-bg);border-radius:0 0 var(--radius-lg) var(--radius-lg)}
+.ds-stat{border-radius:11px;padding:20px 21px;min-height:145px}
+.ds-stat-top{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--meta-text);font-size:var(--text-caption)}
+.ds-stat-icon{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--stat-icon-bg);color:var(--stat-icon-text)}
+.ds-stat-num{margin:16px 0 0;font-size:var(--text-stat-num);font-weight:var(--weight-stat);letter-spacing:var(--tracking-stat);line-height:1.1;color:var(--stat-num-text)}
+.ds-stat-sub{margin-top:12px;font-size:var(--text-caption);color:var(--meta-text);line-height:1.5}
+.ds-tile{width:42px;height:42px;display:grid;place-items:center;border-radius:11px;background:var(--tile-bg);color:var(--tile-text);border:1px solid var(--tile-border);flex:none}
+.ds-tile[data-tone=green]{background:var(--tile-green-bg);color:var(--tile-green-text);border-color:var(--tile-green-border)}
+.ds-tile[data-tone=purple]{background:var(--tile-purple-bg);color:var(--tile-purple-text);border-color:var(--tile-purple-border)}
+.ds-avatar{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--avatar-bg);color:var(--avatar-text);border:1px solid var(--avatar-border);font-size:var(--text-caption);font-weight:600;flex:none}
+.ds-kv{display:grid;grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--table-row-border);font-size:var(--text-small)}
+.ds-kv:last-child{border-bottom:0}
+.ds-kv>span:first-child{color:var(--meta-text)}
+.ds-kv>span:last-child{overflow-wrap:anywhere}
+.ds-item-row{display:flex;gap:13px;align-items:center;padding:17px 23px;border-bottom:1px solid var(--table-row-border)}
+.ds-item-row:last-child{border-bottom:0}
+.ds-item-row h4{margin:0;font-size:var(--text-body);font-weight:550;color:#3d5842}
+.ds-item-row p{margin:4px 0 0;font-size:var(--text-caption);color:var(--meta-text);line-height:1.6}
+.ds-item-main{flex:1;min-width:0}
+
+/* Таблица */
+.ds-table{width:100%;border-collapse:collapse;font-size:var(--text-body)}
+.ds-table th{color:var(--meta-text);background:var(--table-head-bg);font-size:var(--text-caption);font-weight:500;text-align:left;padding:13px 16px;border-bottom:1px solid var(--table-head-border);white-space:nowrap}
+.ds-table td{padding:15px 16px;border-top:1px solid var(--table-row-border);vertical-align:middle}
+.ds-table tr.is-hover-row td{background:var(--table-row-hover)}
+.ds-table tr[data-state=selected]{background:var(--table-row-selected)}
+.ds-table-card{overflow:hidden;padding:0}
+
+/* Табы */
+.ds-tabs{display:flex;flex-wrap:wrap;gap:5px;min-height:40px;padding:3px 0}
+.ds-tab{flex:none;min-height:35px;padding:8px 12px;border:1px solid transparent;border-radius:var(--radius-xs);background:transparent;color:var(--muted-foreground);font:450 var(--text-small)/1.4 var(--font-sans)}
+.ds-tab.is-hover{color:var(--tab-text-hover);background:var(--tab-bg-hover)}
+.ds-tab[data-state=active]{color:var(--tab-text-active);border-color:var(--tab-border-active);background:var(--tab-bg-active);font-weight:600}
+.ds-tab:focus-visible{outline:var(--focus-ring-width) solid var(--ring);outline-offset:var(--focus-ring-offset)}
+
+/* Пустое состояние */
+.ds-empty{background:var(--card);border:1px dashed var(--empty-border);border-radius:12px;padding:48px 22px;text-align:center;color:var(--hint-text)}
+.ds-empty-icon{width:61px;height:61px;border-radius:17px;background:var(--empty-icon-bg);color:var(--empty-icon-text);display:grid;place-items:center;margin:0 auto}
+.ds-empty-icon svg{width:30px;height:30px}
+.ds-empty h4{color:var(--empty-title-text);font-size:17px;font-weight:550;line-height:1.4;margin:14px 0 0}
+.ds-empty p{color:var(--muted-foreground);font-size:var(--text-body);line-height:1.7;max-width:470px;margin:9px auto 18px}
+
+/* Диалог и панель */
+.ds-backdrop{background:var(--overlay);border-radius:12px;padding:28px;display:flex;justify-content:center}
+.ds-dialog{background:var(--card);border:1px solid var(--dialog-border);border-radius:var(--radius-xl);box-shadow:var(--shadow-dialog);color:var(--foreground);padding:26px 27px;max-width:460px;width:100%}
+.ds-dialog-head{padding-bottom:18px;border-bottom:1px solid var(--dialog-header-border)}
+.ds-dialog-head h3{margin:0;font-size:22px;font-weight:650;letter-spacing:-.6px;line-height:1.3}
+.ds-dialog-head p{margin:6px 0 0;color:var(--muted-foreground);font-size:var(--text-small);line-height:1.7}
+.ds-dialog-foot{display:flex;justify-content:flex-end;gap:10px;border-top:1px solid var(--dialog-footer-border);padding-top:18px;margin-top:20px}
+.ds-sheet{background:var(--card);border:1px solid var(--sheet-border);border-radius:12px;box-shadow:var(--shadow-sheet);color:var(--foreground);padding:26px;max-width:420px;width:100%}
+.ds-sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--dialog-header-border);margin-bottom:20px}
+.ds-sheet-head h3{margin:0;font-size:22px;font-weight:650;letter-spacing:-.6px;line-height:1.3}
+.ds-sheet-head p{margin:6px 0 0;color:var(--muted-foreground);font-size:var(--text-small);line-height:1.7}
+.ds-close{display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:6px;background:transparent;color:#6f8478;cursor:pointer}
+
+/* Сайдбар и топбар */
+.ds-sbar{background:var(--sidebar);color:var(--sidebar-foreground);border-radius:13px;overflow:hidden;max-width:280px}
+.ds-sbar-brand{display:flex;align-items:center;gap:12px;width:100%;padding:25px 23px 23px;text-align:left;color:#fff;font-size:26px;font-weight:730;letter-spacing:-.9px;background:transparent;border:0;cursor:pointer}
+.ds-sbar-mark{display:grid;grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);gap:3px;width:29px;height:29px;flex:none;transform:rotate(-8deg)}
+.ds-sbar-mark i{display:block;width:13px;height:13px;border-radius:3px;background:var(--sidebar-lime)}
+.ds-sbar-mark i:nth-child(2){background:var(--sidebar-icon)}
+.ds-sbar-mark i:nth-child(3){background:#5f7c83}
+.ds-sbar-brand small{display:block;font-size:10px;font-weight:450;letter-spacing:1.2px;color:var(--sidebar-icon);margin-top:5px}
+.ds-team-switch{display:flex;align-items:center;gap:9px;margin:0 14px 17px;padding:10px 9px;background:var(--sidebar-hover);border:1px solid var(--sidebar-border);border-radius:9px;color:var(--sidebar-text-strong);width:calc(100% - 28px);text-align:left}
+.ds-team-switch:hover{border-color:var(--sidebar-active-border)}
+.ds-team-switch>b{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:var(--sidebar-accent);color:var(--sidebar-lime);font-size:var(--text-small);font-weight:600;flex:none}
+.ds-team-switch strong{display:block;font-size:var(--text-small);font-weight:600;overflow-wrap:anywhere}
+.ds-team-switch p{display:block;margin:3px 0 0;font-size:11px;line-height:1.5;color:var(--sidebar-icon)}
+.ds-sbar-heading{padding:12px 16px 9px;font-size:10px;font-weight:600;letter-spacing:1.6px;text-transform:uppercase;color:var(--sidebar-icon)}
+.ds-nav{display:grid;gap:3px;padding:0 13px}
+.ds-nav-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:37px;padding:9px 11px;border:1px solid transparent;border-radius:var(--radius-sm);background:transparent;color:var(--sidebar-foreground);font:400 13px/1.4 var(--font-sans);text-align:left;cursor:pointer;transition:background var(--motion-base) var(--ease-soft),color var(--motion-base) var(--ease-soft)}
+.ds-nav-btn .ds-ic{color:var(--sidebar-icon)}
+.ds-nav-btn:hover,.ds-nav-btn.is-hover{background:var(--sidebar-hover);color:#fff}
+.ds-nav-btn[data-active=true]{background:var(--sidebar-accent);border-color:var(--sidebar-active-border);color:#fff;font-weight:600}
+.ds-nav-btn[data-active=true] .ds-ic{color:var(--sidebar-lime)}
+.ds-nav-btn:disabled{opacity:.46;cursor:not-allowed}
+.ds-nav-btn .ds-count{background:var(--sidebar-hover);color:var(--sidebar-foreground)}
+.ds-nav-btn .ds-count.hot{background:var(--sidebar-count-hot-bg);color:var(--sidebar-count-hot-text)}
+.ds-nav-btn[data-active=true] .ds-count{background:var(--sidebar-active-border);color:var(--sidebar-lime)}
+.ds-sbar-platform{margin-top:14px;padding:14px 0 0;border-top:1px solid var(--sidebar-border)}
+.ds-sbar-foot{display:flex;gap:10px;align-items:center;border-top:1px solid var(--sidebar-border);padding:15px 13px;margin-top:15px;font-size:11px;color:var(--sidebar-footer-text)}
+.ds-sbar-foot>b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--sidebar-accent);color:var(--sidebar-lime);flex:none}
+.ds-sbar-foot strong{display:block;color:var(--sidebar-text-strong);font-weight:550;font-size:11px}
+.ds-topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;height:var(--topbar-height);padding:0 30px;background:var(--card);border:1px solid var(--border);border-radius:12px}
+.ds-crumb{display:flex;align-items:center;gap:12px;font-size:var(--text-caption);color:var(--meta-text);min-width:0}
+.ds-crumb .ds-strong{color:var(--crumb-strong);font-weight:500}
+.ds-crumb .ds-muted-crumb{color:var(--eyebrow-text)}
+.ds-topbar-right{display:flex;align-items:center;gap:14px;min-width:0}
+.ds-icon-btn{display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:6px;background:transparent;color:var(--iconbtn-text);cursor:pointer}
+.ds-icon-btn:hover,.ds-icon-btn.is-hover{background:var(--iconbtn-hover-bg);color:var(--iconbtn-hover-text)}
+.ds-demo-label{font-size:11px;color:var(--meta-text);background:var(--status-neutral-bg);border:1px solid var(--status-neutral-border);border-radius:var(--radius-xs);padding:4px 7px;white-space:nowrap}
+
+/* Таймлайн и флоу */
+.ds-timeline{display:grid;gap:0}
+.ds-tl-item{display:grid;grid-template-columns:50px 22px 1fr;gap:12px;min-height:62px}
+.ds-tl-time{font-size:var(--text-caption);color:var(--meta-text);padding-top:1px}
+.ds-tl-line{position:relative}
+.ds-tl-line::after{content:"";position:absolute;top:17px;left:7px;bottom:0;width:1px;background:var(--timeline-line)}
+.ds-tl-item:last-child .ds-tl-line::after{display:none}
+.ds-tl-dot{width:15px;height:15px;border:3px solid var(--timeline-dot-ring);background:var(--timeline-dot);border-radius:50%;position:relative;z-index:1;margin-top:2px}
+.ds-tl-dot[data-tone=green]{background:var(--timeline-dot-green);border-color:var(--timeline-dot-green-ring)}
+.ds-tl-dot[data-tone=amber]{background:var(--timeline-dot-amber);border-color:var(--timeline-dot-amber-ring)}
+.ds-tl-content{font-size:var(--text-body);color:#586b50;padding-bottom:18px}
+.ds-tl-content p{margin:4px 0 0;font-size:var(--text-caption);color:var(--meta-text)}
+.ds-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0;padding:32px 10px;background-color:var(--flow-bg);background-image:radial-gradient(var(--flow-dot-grid) .7px,transparent .7px);background-size:18px 18px;border-radius:10px}
+.ds-flow-node{padding:15px 18px;border:1px solid var(--flow-node-border);border-radius:10px;background:var(--card);color:var(--flow-node-text);text-align:center;min-width:90px;font-size:var(--text-small);font-weight:550;box-shadow:var(--shadow-node)}
+.ds-flow-node[data-kind=gate]{border-color:var(--flow-gate-border);background:var(--flow-gate-bg);color:var(--flow-gate-text)}
+.ds-flow-node[data-kind=active]{border-color:var(--flow-active-border);color:var(--flow-active-text);box-shadow:0 0 0 2px var(--flow-active-ring)}
+.ds-flow-line{height:1px;width:25px;background:var(--flow-line)}
+
+/* Канбан */
+.ds-kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.ds-kcol{min-width:0;padding:13px;border:1px solid var(--border);border-radius:11px;background:var(--kanban-column-bg)}
+.ds-kcol-head{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:2px 3px 14px}
+.ds-kcol-head h4{margin:0;font-size:var(--text-small);font-weight:600;color:var(--kanban-head-text)}
+.ds-kcol-head .ds-pill{background:var(--kanban-count-bg);color:var(--kanban-count-text);border-color:var(--kanban-count-border)}
+.ds-ktask{display:block;padding:16px;border:1px solid var(--kanban-task-border);border-radius:9px;background:var(--card);box-shadow:var(--shadow-task);color:var(--muted-foreground);margin-bottom:11px;transition:border-color var(--motion-base) var(--ease-soft),box-shadow var(--motion-base) var(--ease-soft)}
+.ds-ktask:last-child{margin-bottom:0}
+.ds-ktask:hover,.ds-ktask.is-hover{border-color:var(--kanban-task-border-hover);box-shadow:var(--shadow-task-hover)}
+.ds-ktask h5{margin:0;font-size:var(--text-body);font-weight:600;line-height:1.6;color:var(--kanban-task-title);overflow-wrap:anywhere}
+.ds-ktask p{margin:4px 0 0;font-size:11px;line-height:1.6;color:var(--meta-text)}
+.ds-ktask-foot{display:flex;align-items:center;gap:8px;margin-top:11px}
+.ds-ktask-foot .ds-avatar{width:25px;height:25px;font-size:10px}
+.ds-ktask-foot .ds-pill{font-size:10px}
+
+/* Обратная связь */
+.ds-skel{background:var(--skeleton);border-radius:10px;animation:ds-pulse 1.2s var(--ease-soft) infinite}
+@keyframes ds-pulse{50%{opacity:.4}}
+.ds-progress{height:8px;border-radius:5px;background:var(--progress-track);overflow:hidden}
+.ds-progress>i{display:block;height:100%;border-radius:5px;background:var(--progress-fill)}
+.ds-toast{display:flex;align-items:flex-start;gap:10px;background:var(--card);color:var(--toast-text);border:1px solid var(--toast-border);border-radius:11px;box-shadow:var(--shadow-toast);font-size:var(--text-small);padding:12px 14px;max-width:340px}
+.ds-toast svg{flex:none;margin-top:2px}
+.ds-toast[data-type=error]{background:var(--notice-danger-bg);color:var(--notice-danger-text);border-color:#e4c3b7}
+.ds-code{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code-bg);color:var(--code-text);border:1px solid var(--code-border);border-radius:9px;padding:20px;font-family:var(--font-mono);font-size:var(--text-code);line-height:var(--leading-code);margin:0}
+
+/* Адаптив витрины */
+@media (max-width:860px){.ds-cols{grid-template-columns:1fr}.ds-nav-grid{grid-template-columns:1fr}}
+@media (max-width:767px){
+  .ds-wrap{padding:22px 16px 44px}
+  .ds-sec-head{flex-direction:column;align-items:flex-start;gap:6px}
+  .ds-card-head,.ds-card-body{padding:18px}
+  .ds-topbar{height:auto;min-height:66px;padding:12px 15px;flex-wrap:wrap}
+  .ds-kanban{grid-template-columns:1fr}
+  .ds-sbar{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="ds-wrap">
+  <header class="ds-masthead" data-design-id="ds-masthead">
+    <h1 data-design-id="ds-masthead-title">DevPlane Design System</h1>
+    <p data-design-id="ds-masthead-desc">Витрина восстановлена из кода fin-future (тема «Autonomous Studio», <code>reference-theme.css</code> поверх Tailwind 4 + shadcn). Статичная страница без скриптов: hover и focus показаны эмуляцией классами, остальные состояния — реальными атрибутами DOM.</p>
+    <div class="ds-legend" data-design-id="ds-legend">
+      <span class="ds-chip" data-design-id="ds-legend-normal">normal</span>
+      <span class="ds-chip" data-design-id="ds-legend-hover">hover — класс .is-hover</span>
+      <span class="ds-chip" data-design-id="ds-legend-focus">focus — класс .is-focus (плюс живой :focus-visible)</span>
+      <span class="ds-chip" data-design-id="ds-legend-disabled">disabled — атрибут disabled</span>
+      <span class="ds-chip" data-design-id="ds-legend-error">error — aria-invalid=true</span>
+      <span class="ds-chip" data-design-id="ds-legend-loading">loading — спиннер</span>
+      <span class="ds-chip" data-design-id="ds-legend-empty">empty — пустое состояние</span>
+    </div>
+  </header>
+
+  <section class="ds-sec" aria-labelledby="h-typography">
+    <div class="ds-sec-head" data-design-id="ds-typography-head">
+      <div><h2 id="h-typography" data-design-id="ds-typography-title">Типографика</h2><p>Inter, базовый кегль 14px, заголовки с отрицательным трекингом</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-typography-body">
+      <div class="ds-block" data-design-id="ds-typography-block-h1"><p class="ds-typo-eyebrow" data-design-id="ds-typography-label-h1">H1 · 29 / 620 / −0.9</p><h1 class="ds-typo-h1" style="font-size:var(--text-h1)" data-design-id="ds-typography-h1">Надёжная автономия для инженерных команд</h1></div>
+      <div class="ds-block" data-design-id="ds-typography-block-h2"><p class="ds-typo-eyebrow" data-design-id="ds-typography-label-h2">H2 · 20 / 620</p><h2 class="ds-typo-h2" data-design-id="ds-typography-h2">Запуск Capability под контролем гейтов</h2></div>
+      <div class="ds-block" data-design-id="ds-typography-block-h3"><p class="ds-typo-eyebrow" data-design-id="ds-typography-label-h3">H3 · 15 / 620 (в карточках 15 / 600)</p><h3 class="ds-typo-h3" data-design-id="ds-typography-h3">Замороженный снапшот конфигурации</h3></div>
+      <div class="ds-block" data-design-id="ds-typography-block-body"><p class="ds-typo-eyebrow" data-design-id="ds-typography-label-body">Body · 14 / 1.55 · muted · caption · mono</p><p class="ds-typo-body" data-design-id="ds-typography-body-text">Основной текст интерфейса. Each run is supervised by human gates.</p><p class="ds-typo-small" data-design-id="ds-typography-small">Вторичный текст 13px — описания экранов и подсказки.</p><p class="ds-typo-mono" data-design-id="ds-typography-mono">run_1043 · policy-bundle-v12 · evidence-ready</p></div>
+      <div class="ds-block" data-design-id="ds-typography-block-stat"><p class="ds-typo-eyebrow" data-design-id="ds-typography-label-stat">Stat number · 35 / 510 / −1</p><p class="ds-typo-stat" data-design-id="ds-typography-stat">128</p></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-colors">
+    <div class="ds-sec-head" data-design-id="ds-colors-head">
+      <div><h2 id="h-colors" data-design-id="ds-colors-title">Цвет</h2><p>Семантические токены эффективной темы; значения извлечены из reference-theme.css</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-colors-body">
+      <div class="ds-swatch-row" data-design-id="ds-colors-swatches">
+        <div class="ds-swatch" data-design-id="ds-color-background"><i style="background:var(--background)" ></i><b>background</b><span>#f8faf7</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-card"><i style="background:var(--card)"></i><b>card</b><span>#ffffff</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-primary"><i style="background:var(--primary)"></i><b>primary</b><span>#3d6947</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-primary-hover"><i style="background:var(--primary-hover)"></i><b>primary-hover</b><span>#2f5639</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-secondary"><i style="background:var(--secondary)"></i><b>secondary</b><span>#edf4e9</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-muted"><i style="background:var(--muted)"></i><b>muted</b><span>#f0f3eb</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-accent"><i style="background:var(--accent)"></i><b>accent</b><span>#edf4e7</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-destructive"><i style="background:var(--destructive)"></i><b>destructive</b><span>#a75343</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-border"><i style="background:var(--border)"></i><b>border</b><span>#e3e9e0</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-input"><i style="background:var(--input)"></i><b>input</b><span>#dfe5d8</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-ring"><i style="background:var(--ring)"></i><b>ring</b><span>#5c8f65</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-sidebar"><i style="background:var(--sidebar)"></i><b>sidebar</b><span>#142d34</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-sidebar-accent"><i style="background:var(--sidebar-accent)"></i><b>sidebar-accent</b><span>#29484f</span></div>
+        <div class="ds-swatch" data-design-id="ds-color-sidebar-lime"><i style="background:var(--sidebar-lime)"></i><b>sidebar-lime</b><span>#ddef90</span></div>
+      </div>
+      <div class="ds-block" data-design-id="ds-brand-block"><p class="ds-block-title" data-design-id="ds-brand-label">Знак бренда</p>
+        <div class="ds-row" data-design-id="ds-brand-row">
+          <img src="assets/brand-mark.svg" alt="Знак DevPlane" width="29" height="29" data-design-id="ds-brand-mark-light">
+          <span style="display:inline-grid;place-items:center;width:52px;height:52px;border-radius:9px;background:var(--sidebar)" data-design-id="ds-brand-mark-sidebar-host"><span style="display:grid;grid-template-columns:repeat(2,13px);grid-template-rows:repeat(2,13px);gap:3px;width:29px;height:29px;transform:rotate(-8deg)" aria-hidden="true" data-design-id="ds-brand-mark-sidebar"><i style="display:block;width:13px;height:13px;border-radius:3px;background:#ddef90"></i><i style="display:block;width:13px;height:13px;border-radius:3px;background:#8ba5ac"></i><i style="display:block;width:13px;height:13px;border-radius:3px;background:#5f7c83"></i><i style="display:block;width:13px;height:13px;border-radius:3px;background:#ddef90"></i></span></span>
+          <span class="ds-note" style="margin:0" data-design-id="ds-brand-note">assets/brand-mark.svg · светлая вариация; в сайдбаре квадраты перекрашиваются в #ddef90/#8ba5ac/#5f7c83 (справа — та же геометрия в цветах сайдбара)</span>
+        </div>
+      </div>
+      <p class="ds-note" data-design-id="ds-colors-note">Контраст: primary с белым текстом — 6.3:1 (AA); muted-foreground #63755f на background — 4.7:1 (AA); placeholder #939f8e — 2.8:1, ниже AA, наследованное ограничение исходного кода (см. quality-report.md).</p>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-buttons">
+    <div class="ds-sec-head" data-design-id="ds-buttons-head">
+      <div><h2 id="h-buttons" data-design-id="ds-buttons-title">Кнопки</h2><p>6 вариантов · 8 размеров · состояния normal / hover / focus / disabled / loading</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-buttons-body">
+      <div class="ds-block" data-design-id="ds-buttons-block-variants"><p class="ds-block-title" data-design-id="ds-buttons-label-variants">Варианты</p>
+        <div class="ds-row">
+          <button class="ds-btn" data-variant="default" type="button" data-design-id="ds-button-default">Запустить</button>
+          <button class="ds-btn" data-variant="outline" type="button" data-design-id="ds-button-outline">Открыть</button>
+          <button class="ds-btn" data-variant="secondary" type="button" data-design-id="ds-button-secondary">Сохранить черновик</button>
+          <button class="ds-btn" data-variant="ghost" type="button" data-design-id="ds-button-ghost">Отмена</button>
+          <button class="ds-btn" data-variant="link" type="button" data-design-id="ds-button-link">Подробнее</button>
+          <button class="ds-btn" data-variant="destructive" type="button" data-design-id="ds-button-destructive">Отозвать доступ</button>
+        </div>
+      </div>
+      <div class="ds-block" data-design-id="ds-buttons-block-sizes"><p class="ds-block-title" data-design-id="ds-buttons-label-sizes">Размеры</p>
+        <div class="ds-row">
+          <button class="ds-btn" data-variant="default" data-size="xs" type="button" data-design-id="ds-button-xs">Плюс</button>
+          <button class="ds-btn" data-variant="default" data-size="sm" type="button" data-design-id="ds-button-sm">Малая</button>
+          <button class="ds-btn" data-variant="default" type="button" data-design-id="ds-button-md">Базовая</button>
+          <button class="ds-btn" data-variant="default" data-size="lg" type="button" data-design-id="ds-button-lg">Крупная</button>
+          <button class="ds-btn" data-variant="outline" data-size="icon" type="button" aria-label="Обновить" data-design-id="ds-button-icon"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></button>
+          <button class="ds-btn" data-variant="outline" data-size="icon-xs" type="button" aria-label="Развернуть" data-design-id="ds-button-icon-xs"><svg class="ds-ic-14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <button class="ds-btn" data-variant="outline" data-size="icon-lg" type="button" aria-label="Настройки" data-design-id="ds-button-icon-lg"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg></button>
+        </div>
+      </div>
+      <div class="ds-block" data-design-id="ds-buttons-block-states"><p class="ds-block-title" data-design-id="ds-buttons-label-states">Состояния</p>
+        <div class="ds-row">
+          <button class="ds-btn" data-variant="default" type="button" data-design-id="ds-button-hover-emulated">Hover (эмуляция)</button>
+          <button class="ds-btn is-hover" data-variant="default" type="button" data-design-id="ds-button-hover">Hover</button>
+          <button class="ds-btn is-focus" data-variant="default" type="button" data-design-id="ds-button-focus">Focus</button>
+          <button class="ds-btn" data-variant="default" type="button" disabled data-design-id="ds-button-disabled">Недоступно</button>
+          <button class="ds-btn" data-variant="default" type="button" data-design-id="ds-button-loading"><svg class="ds-ic ds-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>Выполняется…</button>
+          <button class="ds-btn is-hover" data-variant="outline" type="button" data-design-id="ds-button-outline-hover">Outline hover</button>
+        </div>
+        <p class="ds-note" data-design-id="ds-buttons-note">Disabled: opacity 0.44, pointer-events none. Loading: иконка-спиннер 16px, текст сохраняет ширину. Focus-рамка: 3px #5c8f65 с отступом 3px.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-forms">
+    <div class="ds-sec-head" data-design-id="ds-forms-head">
+      <div><h2 id="h-forms" data-design-id="ds-forms-title">Поля и формы</h2><p>Input · Textarea · Select · Checkbox · Radio · состояния normal / focus / error / disabled</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-forms-body">
+      <div class="ds-cols">
+        <div class="ds-block" data-design-id="ds-inputs-block">
+          <p class="ds-block-title" data-design-id="ds-inputs-label">Input — состояния</p>
+          <div class="ds-block" data-design-id="ds-input-default-block"><label class="ds-field" data-design-id="ds-field-name"><span>Название продукта</span><input class="ds-input" type="text" value="Product Knowledge" data-design-id="ds-input-default"></label></div>
+          <div class="ds-block" data-design-id="ds-input-placeholder-block"><label class="ds-field" data-design-id="ds-field-goals"><span>Цели</span><input class="ds-input" type="text" placeholder="Например: сократить время согласования" data-design-id="ds-input-placeholder"></label></div>
+          <div class="ds-block" data-design-id="ds-input-focus-block"><label class="ds-field" data-design-id="ds-field-search"><span>Поиск</span><input class="ds-input is-focus" type="text" value="политика доступа" data-design-id="ds-input-focus"></label></div>
+          <div class="ds-block" data-design-id="ds-input-error-block"><label class="ds-field" data-design-id="ds-field-email"><span>Служебный адрес</span><input class="ds-input" type="text" value="team@" aria-invalid="true" aria-describedby="ds-input-error-msg" data-design-id="ds-input-error"></label><p class="ds-form-error" id="ds-input-error-msg" data-design-id="ds-input-error-msg">Укажите полный адрес в домене компании.</p></div>
+          <div class="ds-block" data-design-id="ds-input-disabled-block"><label class="ds-field" data-design-id="ds-field-readonly"><span>Регуляторный сегмент</span><input class="ds-input" type="text" value="corporate.backend" disabled data-design-id="ds-input-disabled"></label><p class="ds-hint" data-design-id="ds-input-disabled-hint">Задаётся при создании и изменяется регулятором.</p></div>
+        </div>
+        <div class="ds-block" data-design-id="ds-textarea-select-block">
+          <p class="ds-block-title" data-design-id="ds-textarea-label">Textarea</p>
+          <label class="ds-field" data-design-id="ds-field-description"><span>Описание</span><textarea class="ds-input" data-design-id="ds-textarea">Автоматизируем выпуск релизов с человеческими гейтами.</textarea></label>
+          <p class="ds-block-title" data-design-id="ds-select-label" style="margin-top:18px">Select — триггер и меню</p>
+          <div class="ds-block" data-design-id="ds-select-trigger-block"><button class="ds-select" type="button" aria-haspopup="listbox" data-design-id="ds-select-trigger"><span>Supervised</span><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div>
+          <div class="ds-block" data-design-id="ds-select-menu-block"><div class="ds-menu" role="listbox" aria-label="Режим запуска" data-design-id="ds-select-menu">
+            <div class="ds-menu-label" data-design-id="ds-select-menu-label">Режим запуска</div>
+            <div class="ds-menu-item" role="option" data-design-id="ds-select-item-supervised"><span>Supervised</span></div>
+            <div class="ds-menu-item is-checked" role="option" aria-selected="true" data-design-id="ds-select-item-checked"><span>Supervised · выбран</span><svg class="ds-ic ds-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="ds-menu-item is-active" role="option" data-design-id="ds-select-item-active"><span>Frozen snapshot (подсветка)</span></div>
+            <div class="ds-menu-item" role="option" data-design-id="ds-select-item-disabled" style="opacity:.5"><span>Autopilot (недоступно)</span></div>
+          </div></div>
+        </div>
+      </div>
+      <div class="ds-cols ds-block" data-design-id="ds-checks-block">
+        <div data-design-id="ds-checks-left">
+          <p class="ds-block-title" data-design-id="ds-checks-label">Checkbox и Radio</p>
+          <div class="ds-row" style="align-items:flex-start;gap:18px" data-design-id="ds-checks-row">
+            <div style="display:grid;gap:10px" data-design-id="ds-checkbox-group">
+              <label class="ds-cbx-row" data-design-id="ds-checkbox-on"><span class="ds-cbx" data-state="checked" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Заморозить снапшот перед запуском</label>
+              <label class="ds-cbx-row" data-design-id="ds-checkbox-off"><span class="ds-cbx" aria-hidden="true"></span>Уведомлять регулятора</label>
+              <label class="ds-cbx-row is-disabled" data-design-id="ds-checkbox-disabled"><span class="ds-cbx is-disabled" aria-hidden="true"></span>Автопилот (недоступно)</label>
+            </div>
+            <div style="display:grid;gap:10px" data-design-id="ds-radio-group">
+              <label class="ds-cbx-row" data-design-id="ds-radio-off"><span class="ds-radio" aria-hidden="true"><i style="display:none"></i></span>Черновик</label>
+              <label class="ds-cbx-row" data-design-id="ds-radio-on"><span class="ds-radio" data-state="checked" aria-hidden="true"><i></i></span>На проверку</label>
+              <label class="ds-cbx-row" data-design-id="ds-radio-off2"><span class="ds-radio" aria-hidden="true"><i style="display:none"></i></span>Опубликовано</label>
+            </div>
+          </div>
+        </div>
+        <div data-design-id="ds-field-compose">
+          <p class="ds-block-title" data-design-id="ds-field-compose-label">Композиция поля с подсказкой</p>
+          <label class="ds-field" data-design-id="ds-field-full"><span>Окно автоматического запуска</span>
+            <button class="ds-select is-focus" type="button" data-design-id="ds-field-full-control"><span>Ежедневно · 09:00 MSK</span><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+            <small class="ds-hint" data-design-id="ds-field-full-hint">Снапшот конфигурации фиксируется за 5 минут до запуска.</small>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-status">
+    <div class="ds-sec-head" data-design-id="ds-status-head">
+      <div><h2 id="h-status" data-design-id="ds-status-title">Статусы и счётчики</h2><p>Пилюли 6 тонов · маппинг статусов из Status() · счётчики навигации</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-status-body">
+      <div class="ds-row" data-design-id="ds-status-pills">
+        <span class="ds-pill" data-tone data-design-id="ds-pill-neutral">Draft</span>
+        <span class="ds-pill" data-tone="green" data-design-id="ds-pill-green">Ready</span>
+        <span class="ds-pill" data-tone="blue" data-design-id="ds-pill-blue">In progress</span>
+        <span class="ds-pill" data-tone="amber" data-design-id="ds-pill-amber">Approval required</span>
+        <span class="ds-pill" data-tone="red" data-design-id="ds-pill-red">Failed</span>
+        <span class="ds-pill" data-tone="purple" data-design-id="ds-pill-purple">Migration required</span>
+      </div>
+      <div class="ds-row" style="margin-top:12px" data-design-id="ds-status-counters">
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px" data-design-id="ds-status-count-example">Автоматизация <span class="ds-count" data-design-id="ds-count-normal">3</span></span>
+        <span style="display:inline-flex;align-items:center;gap:6px;font-size:13px" data-design-id="ds-status-count-hot-example">Гейты <span class="ds-count hot" data-design-id="ds-count-hot">2</span></span>
+      </div>
+      <p class="ds-note" data-design-id="ds-status-note">Тон назначается автоматически функцией Status() (components/kontur/ui.tsx): green — active/ready/accepted/approved/done/production; amber — *required, migration*, takeover, rework, proposed; red — failed/rejected/revoked/suspended; blue — draft/frozen/running/in_progress; остальные — neutral. Тон purple — доступный токен, автоматически не назначается.</p>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-notices">
+    <div class="ds-sec-head" data-design-id="ds-notices-head">
+      <div><h2 id="h-notices" data-design-id="ds-notices-title">Уведомления-баннеры</h2><p>Notice: warning (по умолчанию) · info · success · danger, с иконкой и действием</p></div>
+    </div>
+    <div class="ds-sec-body" style="display:grid;gap:12px" data-design-id="ds-notices-body">
+      <div class="ds-notice" data-tone data-design-id="ds-notice-warning"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><strong>Требуется решение человека</strong><p>Гейт «Approval» ожидает владельца. Запуск приостановлен до подтверждения.</p></div><button class="ds-btn" data-variant="outline" data-size="sm" type="button" style="margin-left:auto;flex:none" data-design-id="ds-notice-warning-action">Открыть гейт</button></div>
+      <div class="ds-notice" data-tone="info" data-design-id="ds-notice-info"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg><div><strong>Окружение настроено</strong><p>Снапшот конфигурации зафиксирован 22.12.2026 в 09:00 MSK.</p></div></div>
+      <div class="ds-notice" data-tone="success" data-design-id="ds-notice-success"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Evidence собран</strong><p>Все проверки пройдены. Публикация доступна.</p></div></div>
+      <div class="ds-notice" data-tone="danger" data-design-id="ds-notice-danger"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><div><strong>Проверка не пройдена</strong><p>Проверка доступа к репозиторию завершилась ошибкой. Повторите после исправления прав.</p></div></div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-cards">
+    <div class="ds-sec-head" data-design-id="ds-cards-head">
+      <div><h2 id="h-cards" data-design-id="ds-cards-title">Карточки, статы и списки</h2><p>Card (head/body/foot) · Stat · Icon-tile · Avatar · KV · Item-row</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-cards-body">
+      <div class="ds-cols" data-design-id="ds-cards-grid">
+        <div class="ds-card" data-design-id="ds-card">
+          <div class="ds-card-head" data-design-id="ds-card-head"><h3>Ближайшие гейты</h3><button class="ds-btn" data-variant="link" type="button" data-design-id="ds-card-head-action">Все гейты</button></div>
+          <div class="ds-card-body" style="padding:0" data-design-id="ds-card-body">
+            <div class="ds-item-row" data-design-id="ds-item-row">
+              <span class="ds-tile" data-tone="green" data-design-id="ds-item-row-tile"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+              <div class="ds-item-main" data-design-id="ds-item-row-main"><h4>Approval · release-candidate-42</h4><p>Назначено: Release manager · срок 23.12.2026</p></div>
+              <span class="ds-pill" data-tone="amber" data-design-id="ds-item-row-pill">Approval required</span>
+            </div>
+            <div class="ds-item-row" data-design-id="ds-item-row-2">
+              <span class="ds-tile" data-tone="purple" data-design-id="ds-item-row-tile-2"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg></span>
+              <div class="ds-item-main" data-design-id="ds-item-row-main-2"><h4>Миграция политики доступа</h4><p>Bundle policy-bundle-v12 · готов к проверке</p></div>
+              <span class="ds-pill" data-tone="blue" data-design-id="ds-item-row-pill-2">In progress</span>
+            </div>
+          </div>
+          <div class="ds-card-foot" data-design-id="ds-card-foot"><button class="ds-btn" data-variant="secondary" data-size="sm" type="button" data-design-id="ds-card-foot-action">Скрыть завершённые</button><button class="ds-btn" data-variant="default" data-size="sm" type="button" data-design-id="ds-card-foot-primary">Запустить</button></div>
+        </div>
+        <div style="display:grid;gap:18px" data-design-id="ds-cards-side">
+          <div class="ds-card ds-stat" data-design-id="ds-stat">
+            <div class="ds-stat-top" data-design-id="ds-stat-top"><span>Активные Capability</span><span class="ds-stat-icon" data-design-id="ds-stat-icon"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span></div>
+            <p class="ds-stat-num" data-design-id="ds-stat-num">12</p>
+            <p class="ds-stat-sub" data-design-id="ds-stat-sub">3 ожидает гейта · 9 в производстве</p>
+          </div>
+          <div class="ds-card" data-design-id="ds-kv-card">
+            <div class="ds-card-body" data-design-id="ds-kv-body">
+              <div class="ds-row" style="gap:12px;margin-bottom:12px" data-design-id="ds-kv-head"><span class="ds-avatar" data-design-id="ds-avatar">АИ</span><div data-design-id="ds-kv-person"><strong style="font-size:14px;font-weight:550" data-design-id="ds-kv-person-name">Анна Иванова</strong><p class="ds-hint" style="margin:2px 0 0" data-design-id="ds-kv-person-role">Release manager</p></div></div>
+              <div class="ds-kv" data-design-id="ds-kv-1"><span>Окружение</span><span data-design-id="ds-kv-1-value">prod-eu-1 · Ready</span></div>
+              <div class="ds-kv" data-design-id="ds-kv-2"><span>Снапшот</span><span data-design-id="ds-kv-2-value"><span class="ds-pill" data-tone="green" data-design-id="ds-kv-2-pill">Frozen</span></span></div>
+              <div class="ds-kv" data-design-id="ds-kv-3"><span>Scope</span><span data-design-id="ds-kv-3-value"><code style="font-family:var(--font-mono);font-size:12px;background:var(--status-neutral-bg);color:var(--status-neutral-text);border-radius:var(--radius-xs);padding:2px 6px" data-design-id="ds-kv-3-chip">repo:payments-api</code></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-table">
+    <div class="ds-sec-head" data-design-id="ds-table-head">
+      <div><h2 id="h-table" data-design-id="ds-table-title">Таблица</h2><p>Заголовок на тонированном фоне · hover строки · selected</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-table-body">
+      <div class="ds-card ds-table-card" data-design-id="ds-table-card">
+        <table class="ds-table" data-design-id="ds-table">
+          <thead data-design-id="ds-table-thead"><tr data-design-id="ds-table-head-row"><th data-design-id="ds-table-th1">Запуск</th><th data-design-id="ds-table-th2">Capability</th><th data-design-id="ds-table-th3">Статус</th><th data-design-id="ds-table-th4">Обновлён</th></tr></thead>
+          <tbody data-design-id="ds-table-tbody">
+            <tr data-design-id="ds-table-row-1"><td data-design-id="ds-table-row1-c1"><strong style="font-weight:550;color:#3c5941" data-design-id="ds-table-row1-task">Выпуск policy-bundle-v12</strong></td><td data-design-id="ds-table-row1-c2">access-policy</td><td data-design-id="ds-table-row1-c3"><span class="ds-pill" data-tone="green" data-design-id="ds-table-row1-pill">Ready</span></td><td data-design-id="ds-table-row1-c4" style="color:var(--meta-text)">22.12, 11:24</td></tr>
+            <tr class="is-hover-row" data-design-id="ds-table-row-hover"><td data-design-id="ds-table-row2-c1"><strong style="font-weight:550;color:#3c5941" data-design-id="ds-table-row2-task">Миграция хранилища</strong></td><td data-design-id="ds-table-row2-c2">data-migration</td><td data-design-id="ds-table-row2-c3"><span class="ds-pill" data-tone="blue" data-design-id="ds-table-row2-pill">In progress</span></td><td data-design-id="ds-table-row2-c4" style="color:var(--meta-text)">22.12, 10:02</td></tr>
+            <tr data-state="selected" data-design-id="ds-table-row-selected"><td data-design-id="ds-table-row3-c1"><strong style="font-weight:550;color:#3c5941" data-design-id="ds-table-row3-task">Ревизия доказательств</strong></td><td data-design-id="ds-table-row3-c2">evidence-review</td><td data-design-id="ds-table-row3-c3"><span class="ds-pill" data-tone="amber" data-design-id="ds-table-row3-pill">Input required</span></td><td data-design-id="ds-table-row3-c4" style="color:var(--meta-text)">21.12, 18:47</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ds-note" data-design-id="ds-table-note">Отступы: th 13×16, td 15×16. Hover-строка показана классом .is-hover-row, выбранная — data-state=selected.</p>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-tabs">
+    <div class="ds-sec-head" data-design-id="ds-tabs-head">
+      <div><h2 id="h-tabs" data-design-id="ds-tabs-title">Табы</h2><p>Pill-стиль «студии»: тихий зелёный выбор, активный — заливка с рамкой</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-tabs-body">
+      <div class="ds-tabs" role="tablist" aria-label="Разделы запуска" data-design-id="ds-tabs">
+        <button class="ds-tab" type="button" role="tab" data-design-id="ds-tab-overview">Обзор</button>
+        <button class="ds-tab" type="button" role="tab" data-design-id="ds-tab-hover">Timeline</button>
+        <button class="ds-tab is-hover" type="button" role="tab" data-design-id="ds-tab-hover-emulated">Gates (hover)</button>
+        <button class="ds-tab" type="button" role="tab" aria-selected="true" data-state="active" data-design-id="ds-tab-active">Evidence</button>
+        <button class="ds-tab" type="button" role="tab" data-design-id="ds-tab-history">История бандлов</button>
+      </div>
+      <p class="ds-note" data-design-id="ds-tabs-note">На широких экранах список прокручивается по горизонтали; на мобильных триггеры сохраняют размер 35px.</p>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-empty">
+    <div class="ds-sec-head" data-design-id="ds-empty-head">
+      <div><h2 id="h-empty" data-design-id="ds-empty-title">Пустое состояние</h2><p>Empty: пунктирная рамка, крупная иконка, действие</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-empty-body">
+      <div class="ds-empty" data-design-id="ds-empty">
+        <span class="ds-empty-icon" data-design-id="ds-empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg></span>
+        <h4 data-design-id="ds-empty-heading">Пока нет запусков</h4>
+        <p data-design-id="ds-empty-desc">Запустите первую Task — DevPlane зафиксирует снапшот конфигурации и создаст timeline с гейтами.</p>
+        <button class="ds-btn" data-variant="default" type="button" data-design-id="ds-empty-action">Запустить Task</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-overlays">
+    <div class="ds-sec-head" data-design-id="ds-overlays-head">
+      <div><h2 id="h-overlays" data-design-id="ds-overlays-title">Диалог и боковая панель</h2><p>Dialog (центр) и Sheet (справа) в статичной постановке</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-overlays-body">
+      <div class="ds-cols" data-design-id="ds-overlays-grid">
+        <div class="ds-backdrop" data-design-id="ds-dialog-backdrop">
+          <div class="ds-dialog" role="dialog" aria-modal="true" aria-labelledby="ds-dialog-title" data-design-id="ds-dialog">
+            <div class="ds-dialog-head" data-design-id="ds-dialog-head"><h3 id="ds-dialog-title" data-design-id="ds-dialog-title">Подтвердите публикацию</h3><p data-design-id="ds-dialog-desc">Публикация применит policy-bundle-v12 к корпоративному сегменту.</p></div>
+            <div class="ds-block" style="margin-top:16px" data-design-id="ds-dialog-content"><label class="ds-field" data-design-id="ds-dialog-field"><span>Комментарий</span><textarea class="ds-input" rows="2" data-design-id="ds-dialog-textarea">Проверено в UAT 20.12.2026.</textarea></label></div>
+            <div class="ds-dialog-foot" data-design-id="ds-dialog-foot"><button class="ds-btn" data-variant="ghost" type="button" data-design-id="ds-dialog-cancel">Отмена</button><button class="ds-btn" data-variant="default" type="button" data-design-id="ds-dialog-confirm">Опубликовать</button></div>
+          </div>
+        </div>
+        <div data-design-id="ds-sheet-host">
+          <div class="ds-sheet" role="dialog" aria-labelledby="ds-sheet-title" data-design-id="ds-sheet">
+            <div class="ds-sheet-head" data-design-id="ds-sheet-head"><div><h3 id="ds-sheet-title" data-design-id="ds-sheet-title">Детали запуска</h3><p data-design-id="ds-sheet-desc">run_1043 · supervised</p></div><button class="ds-close" type="button" aria-label="Закрыть" data-design-id="ds-sheet-close"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></div>
+            <div class="ds-kv" data-design-id="ds-sheet-kv1"><span>Снапшот</span><span data-design-id="ds-sheet-kv1-value">snap_8f21 · 09:00 MSK</span></div>
+            <div class="ds-kv" data-design-id="ds-sheet-kv2"><span>Гейты</span><span data-design-id="ds-sheet-kv2-value">2 из 3 подтверждено</span></div>
+            <div class="ds-kv" data-design-id="ds-sheet-kv3"><span>Evidence</span><span data-design-id="ds-sheet-kv3-value"><span class="ds-pill" data-tone="green" data-design-id="ds-sheet-pill">Ready</span></span></div>
+            <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px" data-design-id="ds-sheet-foot"><button class="ds-btn" data-variant="outline" data-size="sm" type="button" data-design-id="ds-sheet-foot-secondary">Timeline</button><button class="ds-btn" data-variant="default" data-size="sm" type="button" data-design-id="ds-sheet-foot-primary">Открыть</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-nav">
+    <div class="ds-sec-head" data-design-id="ds-nav-head">
+      <div><h2 id="h-nav" data-design-id="ds-nav-title">Навигация</h2><p>Тёмный сайдбар «process atlas» (232px / 64px) и липкий топбар с крошками</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-nav-body">
+      <div style="display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start" class="ds-nav-grid" data-design-id="ds-nav-grid">
+        <aside class="ds-sbar" aria-label="Сайдбар DevPlane" data-design-id="ds-sidebar">
+          <div class="ds-sbar-brand" data-design-id="ds-sidebar-brand">
+            <span class="ds-sbar-mark" aria-hidden="true" data-design-id="ds-sidebar-mark"><i></i><i></i><i></i><i></i></span>
+            <span data-design-id="ds-sidebar-brand-copy"><strong style="display:block;line-height:1.1" data-design-id="ds-sidebar-brand-name">DevPlane</strong><small data-design-id="ds-sidebar-brand-sub">ENGINEERING CONTROL PLANE</small></span>
+          </div>
+          <div class="ds-team-switch" data-design-id="ds-sidebar-team-switch"><b data-design-id="ds-sidebar-team-avatar">P</b><span style="min-width:0" data-design-id="ds-sidebar-team-copy"><strong data-design-id="ds-sidebar-team-name">Product Knowledge</strong><p data-design-id="ds-sidebar-team-sub">Platform · Пространство команды</p></span><svg class="ds-ic-14" style="color:var(--sidebar-icon);flex:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+          <p class="ds-sbar-heading" data-design-id="ds-sidebar-heading">TEAM SPACE</p>
+          <nav class="ds-nav" aria-label="Разделы команды" data-design-id="ds-sidebar-nav">
+            <button class="ds-nav-btn" type="button" data-active="true" data-design-id="ds-sidebar-nav-active"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Главная</span></button>
+            <button class="ds-nav-btn is-hover" type="button" data-design-id="ds-sidebar-nav-hover"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg><span>Доски задач</span></button>
+            <button class="ds-nav-btn" type="button" data-design-id="ds-sidebar-nav-count"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span>Автоматизация</span><span class="ds-count hot" data-design-id="ds-sidebar-nav-count-hot">2</span></button>
+            <button class="ds-nav-btn" type="button" data-design-id="ds-sidebar-nav-disabled" disabled><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg><span>Бенчмарки</span></button>
+          </nav>
+          <div class="ds-sbar-platform" data-design-id="ds-sidebar-platform">
+            <p class="ds-sbar-heading" data-design-id="ds-sidebar-heading-platform">ПЛАТФОРМА</p>
+            <nav class="ds-nav" aria-label="Платформа" data-design-id="ds-sidebar-nav-platform">
+              <button class="ds-nav-btn" type="button" data-design-id="ds-sidebar-nav-catalog"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85"/><path d="m7 16.5 5-3"/><path d="M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 10.5 4.74-2.85"/><path d="m17 10.5-5-3"/><path d="m17 10.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15"/><path d="m12 8 4.74-2.85"/><path d="M12 13.5V8"/></svg><span>Каталог</span></button>
+              <button class="ds-nav-btn" type="button" data-design-id="ds-sidebar-nav-regulation"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1 1 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Регуляторы</span></button>
+            </nav>
+          </div>
+          <div class="ds-sbar-foot" data-design-id="ds-sidebar-foot"><b data-design-id="ds-sidebar-foot-icon"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg></b><span data-design-id="ds-sidebar-foot-copy"><strong data-design-id="ds-sidebar-foot-name">prod-eu-1</strong>Ready · Active</span></div>
+        </aside>
+        <div data-design-id="ds-topbar-host">
+          <div class="ds-topbar" data-design-id="ds-topbar">
+            <div class="ds-crumb" data-design-id="ds-topbar-crumb"><button class="ds-icon-btn" type="button" aria-label="Свернуть сайдбар" data-design-id="ds-topbar-trigger"><svg class="ds-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></svg></button><span data-design-id="ds-topbar-crumb-product">Product Knowledge</span><svg class="ds-ic-14" style="color:var(--eyebrow-text)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg><span class="ds-strong" data-design-id="ds-topbar-crumb-team">Platform</span><span class="ds-muted-crumb" data-design-id="ds-topbar-crumb-space">Team Space</span></div>
+            <div class="ds-topbar-right" data-design-id="ds-topbar-right">
+              <span class="ds-demo-label" data-design-id="ds-topbar-demo-label">С данными</span>
+              <button class="ds-icon-btn is-hover" type="button" aria-label="Действия рабочего пространства" data-design-id="ds-topbar-menu"><svg class="ds-ic-19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg></button>
+              <span class="ds-avatar" data-design-id="ds-topbar-avatar">АИ</span>
+            </div>
+          </div>
+          <p class="ds-note" data-design-id="ds-nav-note">Сайдбар: ширина 232px, режим иконок 64px; активный пункт — заливка #29484f с лаймовым акцентом #ddef90; счётчик «hot» — #765d36/#fff1d6. Топбар: 65px, sticky, фон white.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-process">
+    <div class="ds-sec-head" data-design-id="ds-process-head">
+      <div><h2 id="h-process" data-design-id="ds-process-title">Процессы</h2><p>Timeline запуска · Flow-диаграмма с gate-узлами на точечной сетке</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-process-body">
+      <div class="ds-cols" data-design-id="ds-process-grid">
+        <div class="ds-timeline" data-design-id="ds-timeline">
+          <div class="ds-tl-item" data-design-id="ds-timeline-item-1"><span class="ds-tl-time" data-design-id="ds-timeline-time-1">09:00</span><span class="ds-tl-line" data-design-id="ds-timeline-line-1"><span class="ds-tl-dot" data-tone="green" data-design-id="ds-timeline-dot-1"></span></span><div class="ds-tl-content" data-design-id="ds-timeline-content-1"><strong style="font-weight:550" data-design-id="ds-timeline-title-1">Снапшот зафиксирован</strong><p data-design-id="ds-timeline-sub-1">Конфигурация окружения заморожена автоматически</p></div></div>
+          <div class="ds-tl-item" data-design-id="ds-timeline-item-2"><span class="ds-tl-time" data-design-id="ds-timeline-time-2">09:02</span><span class="ds-tl-line" data-design-id="ds-timeline-line-2"><span class="ds-tl-dot" data-design-id="ds-timeline-dot-2"></span></span><div class="ds-tl-content" data-design-id="ds-timeline-content-2"><strong style="font-weight:550" data-design-id="ds-timeline-title-2">Запуск задачи</strong><p data-design-id="ds-timeline-sub-2">Task «Выпуск релиза» · режим supervised</p></div></div>
+          <div class="ds-tl-item" data-design-id="ds-timeline-item-3"><span class="ds-tl-time" data-design-id="ds-timeline-time-3">09:14</span><span class="ds-tl-line" data-design-id="ds-timeline-line-3"><span class="ds-tl-dot" data-tone="amber" data-design-id="ds-timeline-dot-3"></span></span><div class="ds-tl-content" data-design-id="ds-timeline-content-3"><strong style="font-weight:550" data-design-id="ds-timeline-title-3">Гейт approval открыт</strong><p data-design-id="ds-timeline-sub-3">Ожидает подтверждения release manager</p></div></div>
+        </div>
+        <div class="ds-flow" data-design-id="ds-flow">
+          <div class="ds-flow-node" data-kind="active" data-design-id="ds-flow-node-active">Snapshot</div>
+          <div class="ds-flow-line" data-design-id="ds-flow-line-1"></div>
+          <div class="ds-flow-node" data-design-id="ds-flow-node-default">Build</div>
+          <div class="ds-flow-line" data-design-id="ds-flow-line-2"></div>
+          <div class="ds-flow-node" data-kind="gate" data-design-id="ds-flow-node-gate">Approval gate</div>
+          <div class="ds-flow-line" data-design-id="ds-flow-line-3"></div>
+          <div class="ds-flow-node" data-design-id="ds-flow-node-publish">Publish</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-kanban">
+    <div class="ds-sec-head" data-design-id="ds-kanban-head">
+      <div><h2 id="h-kanban" data-design-id="ds-kanban-title">Канбан-доска</h2><p>Колонки на тонированном фоне, карточки задач с hover-подъёмом</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-kanban-body">
+      <div class="ds-kanban" data-design-id="ds-kanban">
+        <div class="ds-kcol" data-design-id="ds-kanban-column-todo">
+          <div class="ds-kcol-head" data-design-id="ds-kanban-head-todo"><h4>К работе</h4><span class="ds-pill" data-design-id="ds-kanban-count-todo">3</span></div>
+          <div class="ds-ktask" data-design-id="ds-kanban-task-1"><h5>Обновить политику доступа</h5><p>Product Knowledge · access-policy</p><div class="ds-ktask-foot" data-design-id="ds-kanban-foot-1"><span class="ds-avatar" data-design-id="ds-kanban-avatar-1">МИ</span><span class="ds-pill" data-tone data-design-id="ds-kanban-pill-1">Draft</span></div></div>
+          <div class="ds-ktask" data-design-id="ds-kanban-task-2"><h5>Собрать evidence для аудита</h5><p>payments-api · evidence-review</p><div class="ds-ktask-foot" data-design-id="ds-kanban-foot-2"><span class="ds-avatar" data-design-id="ds-kanban-avatar-2">ПС</span><span class="ds-pill" data-tone data-design-id="ds-kanban-pill-2">Draft</span></div></div>
+        </div>
+        <div class="ds-kcol" data-design-id="ds-kanban-column-progress">
+          <div class="ds-kcol-head" data-design-id="ds-kanban-head-progress"><h4>На проверке</h4><span class="ds-pill" data-design-id="ds-kanban-count-progress">1</span></div>
+          <div class="ds-ktask is-hover" data-design-id="ds-kanban-task-hover"><h5>Миграция хранилища</h5><p>data-platform · data-migration</p><div class="ds-ktask-foot" data-design-id="ds-kanban-foot-hover"><span class="ds-avatar" data-design-id="ds-kanban-avatar-hover">АИ</span><span class="ds-pill" data-tone="blue" data-design-id="ds-kanban-pill-hover">In progress</span></div></div>
+        </div>
+        <div class="ds-kcol" data-design-id="ds-kanban-column-done">
+          <div class="ds-kcol-head" data-design-id="ds-kanban-head-done"><h4>Готово</h4><span class="ds-pill" data-design-id="ds-kanban-count-done">5</span></div>
+          <div class="ds-ktask" data-design-id="ds-kanban-task-done"><h5>Ревизия политик Q4</h5><p>governance · policy-revision</p><div class="ds-ktask-foot" data-design-id="ds-kanban-foot-done"><span class="ds-avatar" data-design-id="ds-kanban-avatar-done">ДК</span><span class="ds-pill" data-tone="green" data-design-id="ds-kanban-pill-done">Done</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec" aria-labelledby="h-feedback">
+    <div class="ds-sec-head" data-design-id="ds-feedback-head">
+      <div><h2 id="h-feedback" data-design-id="ds-feedback-title">Обратная связь</h2><p>Скелетоны · прогресс · тосты · код</p></div>
+    </div>
+    <div class="ds-sec-body" data-design-id="ds-feedback-body">
+      <div class="ds-cols" data-design-id="ds-feedback-grid">
+        <div data-design-id="ds-feedback-left">
+          <p class="ds-block-title" data-design-id="ds-skeleton-label">Скелетон загрузки</p>
+          <div style="display:grid;gap:10px;max-width:340px" data-design-id="ds-skeleton-group" aria-hidden="true">
+            <div class="ds-skel" style="height:14px;width:60%" data-design-id="ds-skeleton-1"></div>
+            <div class="ds-skel" style="height:14px;width:90%" data-design-id="ds-skeleton-2"></div>
+            <div class="ds-skel" style="height:14px;width:75%" data-design-id="ds-skeleton-3"></div>
+          </div>
+          <p class="ds-block-title" style="margin-top:18px" data-design-id="ds-progress-label">Прогресс</p>
+          <div class="ds-progress" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" data-design-id="ds-progress"><i style="width:60%" data-design-id="ds-progress-fill"></i></div>
+          <p class="ds-note" data-design-id="ds-progress-note">Сбор evidence · 6 из 10 проверок</p>
+        </div>
+        <div data-design-id="ds-feedback-right">
+          <p class="ds-block-title" data-design-id="ds-toast-label">Тосты (Sonner)</p>
+          <div style="display:grid;gap:10px" data-design-id="ds-toast-group">
+            <div class="ds-toast" data-type="success" data-design-id="ds-toast-success"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-design-id="ds-toast-success-text">Гейт подтверждён. Запуск продолжается.</span></div>
+            <div class="ds-toast" data-type="error" data-design-id="ds-toast-error"><svg class="ds-ic-17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg><span data-design-id="ds-toast-error-text">Не удалось сохранить снапшот. Повторите попытку.</span></div>
+          </div>
+          <p class="ds-block-title" style="margin-top:18px" data-design-id="ds-code-label">Код</p>
+          <pre class="ds-code" data-design-id="ds-code">run_1043 · supervised
+snapshot: snap_8f21 (frozen 09:00 MSK)
+gates:    approval → pending (release manager)
+evidence: 6/10 checks passed</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer style="margin-top:22px;text-align:center;font-size:var(--text-caption);color:var(--muted-foreground)" data-design-id="ds-footer">DevPlane Design System · v1.0.0 · восстановлено из кода fin-future · статичная витрина без скриптов</footer>
+</div>
+
+</body>
+</html>
